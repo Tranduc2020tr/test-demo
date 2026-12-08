@@ -1,0 +1,98 @@
+<!doctype html> <!-- Khai báo chuẩn HTML5 -->
+<html lang="en"> <!-- Thẻ gốc bao toàn bộ trang web -->
+<head> <!-- Phần chứa thông tin cấu hình trang (không hiện lên màn hình) -->
+  <meta charset="UTF-8" /> <!-- Hỗ trợ hiển thị tiếng Việt có dấu -->
+  <style> /* Mở vùng viết CSS trực tiếp trong file HTML */
+
+    /* --- CÀI ĐẶT CHUNG CHO TRANG --- */
+    body {
+      background: #222;       /* Nền tối xám để nhìn rõ thanh trắng */
+      font-family: sans-serif;/* Font chữ không chân đơn giản */
+      padding: 40px;          /* Tạo khoảng trống 40px xung quanh trang */
+    }
+
+    /* --- 1. THANH NAVBAR (LÀM MỐC TỌA ĐỘ) --- */
+    .navbar {
+      position: relative;            /* QUAN TRỌNG: làm mốc để .mega-menu bám theo chiều rộng và vị trí */
+      display: flex;                 /* Bật Flexbox để xếp LOGO - Menu - Cart nằm ngang 1 hàng */
+      justify-content: space-between;/* Đẩy 3 khối ra 2 đầu và ở giữa */
+      align-items: center;           /* Căn giữa 3 khối theo chiều dọc */
+      background: #fff;              /* Nền màu trắng */
+      padding: 16px 24px;            /* Đệm trên/dưới 16px, trái/phải 24px */
+      border-radius: 12px;           /* Bo tròn 4 góc thanh navbar 12px */
+    }
+
+    /* --- DANH SÁCH MENU Ở GIỮA --- */
+    .nav-list {
+      display: flex;    /* Xếp các mục <li> (Shop, About) nằm ngang */
+      gap: 24px;        /* Khoảng cách giữa các mục là 24px */
+      list-style: none; /* Xóa dấu chấm tròn mặc định của thẻ <ul> */
+      margin: 0;        /* Xóa khoảng cách lề ngoài mặc định của <ul> */
+      padding: 0;       /* Xóa khoảng đệm trong mặc định của <ul> */
+    }
+
+    /* --- 2. KHUNG MEGA MENU XỔ XUỐNG --- */
+    .mega-menu {
+      position: absolute;      /* Tách khỏi luồng trang, nổi đè lên nội dung và bám theo .navbar */
+      top: calc(100% + 10px);  /* 100% = chạm đúng đáy .navbar, + 10px = đẩy xuống thêm 10px cho có khe hở */
+      left: 0;                 /* Căn mép trái trùng khít mép trái .navbar */
+      width: 100%;             /* Kéo rộng bằng 100% chiều ngang của .navbar */
+      background: #fff;        /* Nền trắng giống .navbar */
+      padding: 24px;           /* Khoảng đệm bên trong khung menu */
+      border-radius: 12px;     /* Bo tròn 4 góc 12px */
+      box-sizing: border-box;  /* Tính luôn padding vào trong width: 100% để khung không bị tràn lề phải */
+
+      /* Trạng thái mặc định khi chưa hover: ẨN ĐI */
+      opacity: 0;              /* Độ trong suốt = 0 (tàng hình) */
+      visibility: hidden;      /* Ẩn hẳn khỏi màn hình */
+      pointer-events: none;    /* Không nhận chuột khi đang ẩn (tránh che/chặn click bên dưới) */
+      transition: 0.2s;        /* Thời gian chuyển hiệu ứng ẩn <-> hiện mượt trong 0.2 giây */
+    }
+
+    /* --- 3. CẦU NỐI VÔ HÌNH CHE KHE HỞ --- */
+    .mega-menu::before {
+      content: "";             /* Bắt buộc phải có để phần tử giả ::before được tạo ra */
+      position: absolute;      /* Đặt vị trí tự do so với .mega-menu */
+      top: -20px;              /* Kéo ngược lên phía trên 20px (che kín khe hở 10px + phần đệm navbar) */
+      left: 0;                 /* Căn sát mép trái .mega-menu */
+      width: 100%;             /* Rộng bằng toàn bộ .mega-menu */
+      height: 20px;            /* Cao 20px nối từ chữ Shop xuống chạm mép trên .mega-menu */
+      background: transparent; /* Trong suốt để không nhìn thấy (đổi thành red nếu muốn test nhìn thấy!) */
+    }
+
+    /* --- 4. TRẠNG THÁI KHI RÊ CHUỘT VÀO <li> --- */
+    .nav-list > li:hover .mega-menu { /* Chọn .mega-menu nằm bên trong <li> cấp 1 đang được hover */
+      opacity: 1;              /* Hiện rõ 100% */
+      visibility: visible;     /* Cho phép hiển thị */
+      pointer-events: auto;    /* Bật lại nhận chuột để bấm link bên trong menu */
+    }
+
+  </style>
+</head>
+<body> <!-- Phần hiển thị ra trình duyệt -->
+
+  <!-- Thanh navbar (mốc tọa độ) -->
+  <div class="navbar">
+    <div><strong>LOGO</strong></div> <!-- Phần bên trái -->
+
+    <ul class="nav-list"> <!-- Phần ở giữa: danh sách menu -->
+      <li> <!-- Mục thứ 1: phải bọc cả chữ Shop và .mega-menu chung trong 1 thẻ <li> -->
+        <a href="#">Shop (Rê chuột vào đây)</a> <!-- Chữ kích hoạt hover -->
+
+        <!-- Khung xổ xuống nằm BÊN TRONG <li> để khi chuột di xuống đây vẫn tính là đang li:hover -->
+        <div class="mega-menu">
+          <h3>Nội dung Mega Menu</h3>
+          <p>Chuột đi từ chữ Shop xuống đây menu vẫn giữ mở!</p>
+        </div>
+      </li>
+
+      <li> <!-- Mục thứ 2 -->
+        <a href="#">About</a>
+      </li>
+    </ul>
+
+    <div>Cart</div> <!-- Phần bên phải -->
+  </div>
+
+</body>
+</html>
